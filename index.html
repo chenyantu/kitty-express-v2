@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd68a">
+<title>猫咪速递：绝不加班！</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="mailCat" viewBox="0 0 190 172">
+  <g stroke="#411f19" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+   <path fill="#ad8877" d="M34 78L51 55H145L160 78Z"/>
+   <g class="peek">
+    <path fill="#b99b8e" d="M43 49Q33 9 46 7Q58 7 80 23Q96 19 114 23Q139 0 147 9Q153 15 146 48Q169 88 131 100H60Q22 90 43 49Z"/>
+    <path d="M48 38L45 16 66 29M125 29L142 16 140 38" fill="#fa9978" stroke="none"/>
+    <path d="M78 25l5 11 3-13m5 0 5 15 4-15m6 0 2 13 6-12" fill="#76534b" stroke="none"/>
+    <path d="M39 76Q66 56 96 62Q131 59 151 76L148 90H49Z" fill="#fff0d7" stroke="none"/>
+    <path d="M53 66L25 58M53 74L23 78M138 65L165 56M138 72L165 76" fill="none" stroke-width="2.6"/>
+    <g fill="#fffaf0" stroke-width="3"><circle cx="74" cy="54" r="15"/><circle cx="117" cy="54" r="15"/></g>
+    <path d="M78 53v3m34-3v3" stroke-width="7"/>
+    <path d="M60 35L74 30M116 30L130 35M92 67h7l-3 3Z" fill="none" stroke-width="3"/>
+    <path d="M86 86Q94 62 105 86" fill="#f57460" stroke-width="3"/>
+    <path d="M48 34Q35 51 47 52Q56 52 48 34Z" fill="#9de6f6" stroke-width="2.5"/>
+   </g>
+   <path d="M34 84H157L153 155 93 165 37 154Z" fill="#f6ae56"/>
+   <path d="M96 95L157 84 153 155 94 164Z" fill="#d8873f"/>
+   <path d="M35 79L96 88 79 113 12 103ZM96 88L157 79 177 101 115 113Z" fill="#ffcf7e"/>
+   <path d="M77 132L52 127 51 146 75 150Z" fill="#fff4ce" stroke="none"/>
+   <path d="M56 135l14 3m-14 2 10 2M109 144v-14l-4 6m4-6 5 4m8 8v-14l-4 6m4-6 5 4" stroke-width="2.7" fill="none"/>
+   <path d="M48 87C45 68 77 69 77 87Q74 99 63 94Q52 99 48 87M114 87C110 69 148 67 143 88Q138 96 127 93Q116 97 114 87" fill="#fff0cf" stroke-width="3"/>
+   <path d="M14 46L2 23 15 21 23 44ZM165 38L171 9 186 15 175 43Z" fill="#ffcd33" stroke-width="3"/>
+  </g>
+ </symbol>
+ <symbol id="paw" viewBox="0 0 40 40"><g fill="currentColor"><ellipse cx="6" cy="17" rx="4" ry="6" transform="rotate(-27 6 17)"/><ellipse cx="15" cy="9" rx="4" ry="6"/><ellipse cx="26" cy="9" rx="4" ry="6"/><ellipse cx="34" cy="17" rx="4" ry="6" transform="rotate(27 34 17)"/><path d="M9 26Q20 8 31 26Q37 38 25 36Q20 34 15 36Q3 38 9 26"/></g></symbol>
+ <symbol id="volume" viewBox="0 0 28 28"><path fill="currentColor" d="M2 9h5l8-6v22l-8-6H2z"/><path d="M19 9Q23 14 19 19M22 5Q30 14 22 23" class="waves"/><path class="slash" d="M19 11l6 6m-6 0 6-6"/></symbol>
+ <symbol id="expand" viewBox="0 0 28 28"><path d="M4 11V4h7m6 0h7v7m0 6v7h-7m-6 0H4v-7"/></symbol>
+ <symbol id="cup" viewBox="0 0 32 32"><path d="M8 4h16v7q0 11-8 11t-8-11zM8 7H3q0 9 7 9m14-9h5q0 9-7 9m-6 6v5m-6 1h12" fill="#ffc43b"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="9" fill="#ffcc42"/><path d="M12 3V1M10 1h4m-2 7v5h4"/></symbol>
+ <symbol id="life" viewBox="0 0 32 30"><path d="M16 27C11 23 1 16 2 9S11-1 16 7C21-1 30 2 30 10S21 23 16 27Z" fill="currentColor"/><path d="M7 10q.3-3 3-3" stroke="#fff4cd"/></symbol>
+</svg>
+<main id="game" data-screen="home" data-input="keyboard" data-pad="normal">
+ <header class="hud" id="topHud" hidden>
+  <div class="paper" id="lives"></div>
+  <b class="paper" id="score">00000</b>
+  <span id="pace" hidden></span>
+  <span id="shield" title="Blocks a miss" hidden><svg viewBox="0 0 32 36"><path d="M16 2L30 7Q30 26 16 34Q2 26 2 7Z" stroke="currentColor" stroke-width="3" fill="#69e7cb"/><use href="#paw" x="7" y="8" width="18" height="18"/></svg><b></b></span>
+  <span class="paper" id="timer"><svg class="icon"><use href="#clock"/></svg><b>01:00</b></span>
+  <button id="hudSound" class="square" aria-label="静音"><svg class="icon"><use href="#volume"/></svg></button>
+  <button id="pause" class="square" aria-label="暂停"><svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h3v14H6zM15 5h3v14h-3z"/></svg></button>
+ </header>
+ <div id="stage">
+   <img id="cover" src="assets/cover.png" alt="Kitty Express: No Overtime!">
+   <div id="board" hidden>
+    <div id="scene">
+     <img class="bg" src="assets/depot.png" alt="">
+     <div id="crew" aria-hidden="true"></div>
+     <div id="sunset"></div>
+     <div id="tracks" aria-hidden="true"><i></i><i></i><i></i></div>
+     <i id="laserDot" hidden></i>
+     <div id="talk" hidden></div>
+     <svg class="zone" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M583 476L1017 476Q1030 476 1034 491L1090 682Q1093 693 1080 693H520Q507 693 510 682L566 491Q570 476 583 476Z"/>
+      <path d="M542 567H1058" class="goldline"/>
+      <path d="M516 548L544 567L516 586ZM1084 548L1056 567L1084 586Z" fill="#fff4a6"/>
+     </svg>
+     <div id="parcels"></div>
+     <button id="pet" aria-label="摸摸姜姜" class="actor"><span id="petHint" hidden>摸摸 +5%</span></button>
+     <button id="prod" aria-label="戳戳老板" class="actor"></button>
+     <div id="targets"></div>
+    </div>
+    <div id="combo" hidden><strong></strong><i>COMBO</i><small></small><em id="feverTag" hidden>狂热！</em></div>
+    <button id="skill" aria-label="猫爪风暴"><svg><use href="#paw"/></svg><span>猫爪风暴 <small>Space</small></span><i><b></b></i></button>
+    <div id="notice" hidden></div>
+    <div id="event" hidden></div>
+    <div id="lastTruckBar" hidden><span id="lastTruckText"></span><b id="lastTruckCount"></b></div>
+    <div id="clockOutOverlay" hidden><b id="clockOutBanner">🎉 准点下班！</b></div>
+    <div id="countdown" hidden><b>3</b></div>
+    <div id="effects"></div>
+    <div id="boss" hidden>
+     <h2>最后一件急件！</h2>
+     <div id="seal"></div>
+     <p>按顺序敲击方向键！</p>
+     <div class="meter"><i></i></div>
+    </div>
+   </div>
+   <div id="toast" hidden></div>
+   <div class="tools">
+    <button id="langBtn" class="square" aria-label="切换语言">EN</button>
+    <button id="sound" class="square" aria-label="静音"><svg class="icon"><use href="#volume"/></svg></button>
+    <button id="full" class="square" aria-label="全屏"><svg class="icon"><use href="#expand"/></svg></button>
+   </div>
+   <div id="homeCats" hidden>
+    <div id="catBubble" hidden></div>
+    <div id="homeCatRow"></div>
+   </div>
+ </div>
+ <section id="menu">
+   <div class="bestRow" id="homeStats">
+    <div class="best"><svg class="icon"><use href="#cup"/></svg> <span id="bestLabel">最高分</span> <b class="bestValue">0</b></div>
+    <div class="coinsPill" title="鱼干">🐟 <b class="coinsValue">0</b></div>
+   </div>
+   <button class="primary" id="start"><svg><use href="#paw"/></svg><span id="startText">开始入职</span> <span class="tri">▶</span></button>
+   <div id="nextGoal" hidden></div>
+   <div id="choices">
+     <button id="choose" class="minor" aria-label="选择班次"><span>其他班次</span> ▾</button>
+     <button id="lockerBtn" class="minor">🧳 <span id="lockerLabel">工位柜</span></button>
+     <button id="guide" class="minor" aria-label="玩法与设置">⚙ <span id="guideLabel">玩法与设置</span></button>
+   </div>
+   <button id="skipOnboard" class="textLink" hidden>跳过入职 · 选择其他班次</button>
+   <div id="activeLoadout" hidden></div>
+ </section>
+ <div id="feedbackBar" hidden>
+  <span id="fbMain">等待进入金色区</span>
+  <b id="fbSide" hidden></b>
+ </div>
+ <section id="mobile" hidden>
+  <div id="pad"></div>
+  <button id="mobileSkill"><i id="mobileSkillFill"></i><span><svg><use href="#paw"/></svg><em id="mobileSkillText">猫爪风暴</em> <b>0%</b></span></button>
+ </section>
+ <div id="kbdBar" hidden>← A 普通件 · ↓ S 易碎件 · → D 冷链件 · ↑ W 特殊件 · 空格 猫爪风暴</div>
+</main>
+
+<dialog id="mail" aria-labelledby="mailSubject" aria-describedby="mailBody">
+ <section class="mailWindow">
+  <header><svg viewBox="0 0 32 26" aria-hidden="true"><rect x="1.5" y="3" width="29" height="21" rx="4" fill="#ffdf70" stroke="#391e11" stroke-width="2.6"/><path d="M3 6L16 15 29 6" fill="none" stroke="#391e11" stroke-width="2.6"/></svg>
+   <span id="mailHeaderTitle">老板来信</span><small>NEW</small>
+   <button id="skipMail" type="button" aria-label="跳过" title="跳过 (Esc)">×</button>
+  </header>
+  <div class="memoBody">
+   <div class="memoArt" aria-hidden="true">
+    <svg viewBox="0 0 190 172">
+     <use class="boxed" href="#mailCat"/>
+     <g class="otherMail" stroke="#411f19" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(93 83) scale(.45)"><use href="#chiefFace"/></g>
+      <g class="lunch">
+       <path fill="#ffb540" d="M33 118L114 91 164 142 41 158Z"/>
+       <path fill="#80c983" d="M26 125L44 116 151 113 169 127 153 132 136 129 109 139 80 136 63 144 49 138 36 142Z"/>
+       <path fill="#ffe1a2" d="M30 122L115 79 160 115 42 132Z"/>
+       <path fill="#f78660" d="M119 131L135 143 113 143Z"/>
+      </g>
+      <g class="dot">
+       <circle cx="148" cy="32" r="12" fill="#ff4630" stroke="#fff5ba"/>
+       <path fill="#fff1d4" d="M79 135Q122 110 131 62C159 32 192 76 176 99L119 162Z"/>
+       <path fill="#f39989" d="M142 91Q137 64 157 76L168 91Q164 107 142 91Z"/>
+      </g>
+      <g class="overtime" transform="rotate(-12 140 120)">
+       <circle cx="131" cy="117" r="46" fill="#ff7949"/>
+       <circle cx="131" cy="117" r="35" fill="#fff5c9"/>
+       <path d="M131 92V117L148 125" fill="none"/>
+       <path fill="#ffdc44" d="M84 88Q80 52 111 65ZM158 65Q191 59 181 94Z"/>
+      </g>
+     </g>
+    </svg>
+   </div>
+   <div class="memoStory">
+    <div class="fromBoss" id="mailFrom">来自 老板 MR. WHISKERS</div>
+    <h2 id="mailSubject"></h2>
+    <p id="mailBody"></p>
+   </div>
+  </div>
+  <div class="replies">
+   <button data-answer="0"><kbd>1</kbd><span></span><small></small></button>
+   <button data-answer="1"><kbd>2</kbd><span></span><small></small></button>
+  </div>
+  <footer><i></i> <span id="mailFooter">阅读邮件时传送带已暂停</span></footer>
+ </section>
+</dialog>
+
+<dialog id="draft" aria-labelledby="draftHeading">
+ <section class="draftWindow">
+  <header><span>🚚</span><b id="draftHeading">货车卸完！摸鱼三选一</b><em id="draftWave">第 2 波</em></header>
+  <p id="draftSub">挑选 1 张职场强化卡</p>
+  <div id="draftCards" class="draftGrid"></div>
+ </section>
+</dialog>
+
+<dialog id="mistakeModal" aria-labelledby="mistakeTitle">
+ <section class="mistakeWindow">
+  <div class="subhead" id="mistakeTitle">首次失误小提示</div>
+  <div id="mistakeVisual"></div>
+  <p id="mistakeText"></p>
+  <button id="mistakeOk" class="primary">明白了，继续 ▶</button>
+ </section>
+</dialog>
+
+<dialog id="panel" aria-labelledby="heading">
+ <section id="sheet">
+  <div class="subhead" id="sheetBrand">猫咪速递</div>
+  <h1 id="heading"></h1>
+  <div id="detail"></div>
+  <div id="actions"></div>
+ </section>
+</dialog>
+<script src="meta.js"></script><script src="audio.js"></script><script src="shift.js"></script><script src="art.js"></script><script src="crew.js"></script><script src="app.js"></script>
+</body>
+</html>
