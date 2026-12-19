@@ -548,12 +548,12 @@ const I18N={
 function createStore(){
   const raw=(k)=>{try{return localStorage.getItem(k)}catch{return null}};
   const put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-  const preferZh=typeof navigator!=='undefined' && /^zh/i.test(navigator.language||'');
+  const KEY='kitty_express_v2_player_v1';
   const def={
-    lang:preferZh?'zh':'en',
+    lang:'en',
     mute:false,
-    bgmVol:0.42,
-    sfxVol:0.78,
+    bgmVol:0.48,
+    sfxVol:0.8,
     inputMode:'auto', // 'auto' | 'keyboard' | 'touch'
     largePad:false,
     onboarded:false,
@@ -578,9 +578,9 @@ function createStore(){
     totalCats:0,
     badges:[]
   };
-  let data=def;
+  let data={...def,best:{...def.best}};
   try{
-    const saved=JSON.parse(raw('miaosuda_v3')||'null');
+    const saved=JSON.parse(raw(KEY)||'null');
     if(saved && typeof saved==='object'){
       data={
         ...def,...saved,
@@ -594,7 +594,12 @@ function createStore(){
       };
     }
   }catch{}
-  function save(){put('miaosuda_v3',JSON.stringify(data))}
+  data.mute=false;
+  if(!(data.bgmVol>0.05))data.bgmVol=0.48;
+  if(!(data.sfxVol>0.05))data.sfxVol=0.8;
+  if(data.lang!=='en'&&data.lang!=='zh')data.lang='en';
+  data.coins=Math.max(0,Number(data.coins)||0);
+  function save(){put(KEY,JSON.stringify(data))}
   function unlockBadge(id){
     if(data.badges.includes(id))return null;
     const b=BADGES.find(x=>x.id===id);
